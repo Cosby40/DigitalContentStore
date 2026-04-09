@@ -1,0 +1,44 @@
+@model DigitalContentStore.Models.Content
+@{
+    ViewData["Title"] = "Edit Content";
+}
+<div class="container py-4">
+    <div class="row"><div class="col-md-8 mx-auto">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark"><h3 class="mb-0"><i class="fas fa-edit me-2"></i>Edit Content</h3></div>
+            <div class="card-body p-4">
+                <form asp-action="Edit" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="ContentCreatorId" />
+                    <input type="hidden" asp-for="DateCreated" />
+                    <div class="mb-3"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+                    <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="4"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label asp-for="Price" class="form-label"></label><input asp-for="Price" class="form-control" type="number" step="0.01" /><span asp-validation-for="Price" class="text-danger"></span></div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ContentType" class="form-label"></label>
+                            <select asp-for="ContentType" class="form-select">
+                                <option value="Course">Course</option>
+                                <option value="Tutorial">Tutorial</option>
+                                <option value="Podcast">Podcast</option>
+                                <option value="E-Book">E-Book</option>
+                                <option value="Workshop">Workshop</option>
+                                <option value="Resource">Resource</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3 form-check"><input asp-for="IsFeatured" class="form-check-input" /><label asp-for="IsFeatured" class="form-check-label">Mark as Featured</label></div>
+                    <div class="mb-3"><label class="form-label">Replace Preview Image</label><input type="file" name="imageFile" class="form-control" accept="image/*" /><small class="text-muted">Leave empty to keep current</small></div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning"><i class="fas fa-save me-2"></i>Save</button>
+                        <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-2"></i>Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div></div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

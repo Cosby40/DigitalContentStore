@@ -1,0 +1,22 @@
+@model DigitalContentStore.Models.Content
+@{
+    ViewData["Title"] = "Delete Content";
+}
+<div class="container py-4">
+    <div class="row"><div class="col-md-6 mx-auto">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white"><h3 class="mb-0"><i class="fas fa-trash me-2"></i>Delete Content</h3></div>
+            <div class="card-body text-center">
+                <h4>@Model.Title</h4>
+                <span class="badge bg-secondary">@Model.ContentType</span>
+                <p class="text-success fw-bold mt-2">R @Model.Price.ToString("N2")</p>
+                <div class="alert alert-danger"><i class="fas fa-exclamation-triangle me-2"></i>Are you sure you want to delete this content?</div>
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-2"></i>Confirm Delete</button>
+                    <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-2"></i>Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div></div>
+</div>

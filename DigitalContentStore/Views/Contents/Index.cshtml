@@ -1,0 +1,67 @@
+@model IEnumerable<DigitalContentStore.Models.Content>
+@{
+    ViewData["Title"] = "Browse Content";
+    var contentTypes = ViewBag.ContentTypes as List<string> ?? new List<string>();
+}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-book text-primary me-2"></i>Digital Content Store</h2>
+        @if (User.IsInRole("ContentCreator"))
+        {
+            <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus me-2"></i>Add Content</a>
+        }
+    </div>
+    <form asp-action="Index" method="get" class="mb-4">
+        <div class="row g-2">
+            <div class="col-md-6">
+                <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Search content..." />
+            </div>
+            <div class="col-md-3">
+                <select name="contentType" class="form-select">
+                    <option value="">All Types</option>
+                    @foreach (var type in contentTypes)
+                    {
+                        <option value="@type" selected="@(ViewData["CurrentType"]?.ToString() == type)">@type</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-1">
+                <button type="submit" class="btn btn-primary flex-grow-1"><i class="fas fa-search"></i> Search</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+            </div>
+        </div>
+    </form>
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath" class="card-img-top" style="height:180px;object-fit:cover;" alt="@item.Title" />
+                    }
+                    else
+                    {
+                        <div class="card-img-top d-flex align-items-center justify-content-center bg-light" style="height:180px;"><i class="fas fa-book-open fa-3x text-muted"></i></div>
+                    }
+                    <div class="card-body">
+                        <h6 class="card-title">@item.Title</h6>
+                        <span class="badge bg-secondary">@item.ContentType</span>
+                        @if (item.IsFeatured)
+                        {
+                            <span class="badge bg-warning"><i class="fas fa-star"></i> Featured</span>
+                        }
+                        <p class="fw-bold text-success mt-2 mb-1">R @item.Price.ToString("N2")</p>
+                        @if (item.ContentCreator != null)
+                        {
+                            <p class="small text-muted mb-0"><i class="fas fa-user me-1"></i>@item.ContentCreator.FullName</p>
+                        }
+                    </div>
+                    <div class="card-footer">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary btn-sm w-100"><i class="fas fa-eye me-1"></i>View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
