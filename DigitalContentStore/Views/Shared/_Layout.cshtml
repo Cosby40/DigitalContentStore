@@ -1,0 +1,128 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Digital Content Store</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-graduation-cap me-2"></i>Digital Content Store
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index"><i class="fas fa-home me-1"></i>Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Contents" asp-action="Index"><i class="fas fa-book me-1"></i>Browse Content</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Promotions" asp-action="Index"><i class="fas fa-tags me-1"></i>Promotions</a>
+                        </li>
+                        @if (User.IsInRole("Admin") || User.IsInRole("Learner"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Learners" asp-action="Index"><i class="fas fa-users me-1"></i>Learners</a>
+                            </li>
+                        }
+                        @if (User.IsInRole("Admin") || User.IsInRole("Learner") || User.IsInRole("ContentCreator"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="ContentCreators" asp-action="Index"><i class="fas fa-chalkboard-teacher me-1"></i>Content Creators</a>
+                            </li>
+                        }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-warning" asp-controller="DeletedRecords" asp-action="Index"><i class="fas fa-trash-alt me-1"></i>Deleted Records</a>
+                            </li>
+                        }
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="About"><i class="fas fa-info-circle me-1"></i>About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Contact"><i class="fas fa-envelope me-1"></i>Contact</a>
+                        </li>
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container mt-3">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Info"] != null)
+        {
+            <div class="alert alert-info alert-dismissible fade show">
+                @TempData["Info"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    <footer class="py-4 mt-5" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+        <div class="container">
+            <div class="row text-white">
+                <div class="col-md-4 mb-3">
+                    <h5><i class="fas fa-graduation-cap me-2"></i>Digital Content Store</h5>
+                    <p class="text-light">Your one-stop platform for digital learning content. Browse courses, tutorials, and resources from expert content creators.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="@Url.Action("Index", "Home")" class="text-light text-decoration-none"><i class="fas fa-chevron-right me-1"></i>Home</a></li>
+                        <li><a href="@Url.Action("Index", "Contents")" class="text-light text-decoration-none"><i class="fas fa-chevron-right me-1"></i>Browse Content</a></li>
+                        <li><a href="@Url.Action("About", "Home")" class="text-light text-decoration-none"><i class="fas fa-chevron-right me-1"></i>About Us</a></li>
+                        <li><a href="@Url.Action("Contact", "Home")" class="text-light text-decoration-none"><i class="fas fa-chevron-right me-1"></i>Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Follow Us</h5>
+                    <div class="d-flex gap-3 mb-3">
+                        <a href="https://www.linkedin.com" target="_blank" class="text-light fs-4"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.facebook.com" target="_blank" class="text-light fs-4"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.twitter.com" target="_blank" class="text-light fs-4"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <p class="text-light"><i class="fas fa-envelope me-2"></i>admin@digitalcontent.com</p>
+                </div>
+            </div>
+            <hr class="border-light" />
+            <div class="text-center text-light">
+                <p class="mb-0">&copy; 2026 Digital Content Store. All rights reserved. | <a asp-controller="Home" asp-action="Privacy" class="text-light">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

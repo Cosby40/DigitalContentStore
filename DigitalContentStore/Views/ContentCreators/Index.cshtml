@@ -1,0 +1,56 @@
+@model IEnumerable<DigitalContentStore.Models.ContentCreator>
+@{
+    ViewData["Title"] = "Content Creators";
+}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-chalkboard-teacher text-success me-2"></i>Content Creators</h2>
+        @if (User.IsInRole("ContentCreator"))
+        {
+            <a asp-action="Create" class="btn btn-success"><i class="fas fa-plus me-2"></i>Add Profile</a>
+        }
+    </div>
+    <form asp-action="Index" method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Search by name or email..." />
+            <button type="submit" class="btn btn-outline-success"><i class="fas fa-search"></i></button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    </form>
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="text-center pt-3">
+                        @if (!string.IsNullOrEmpty(item.ImagePath))
+                        {
+                            <img src="@item.ImagePath" alt="@item.FullName" class="rounded-circle" style="width:100px;height:100px;object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <div class="rounded-circle bg-success d-flex align-items-center justify-content-center text-white mx-auto" style="width:100px;height:100px;"><i class="fas fa-user fa-2x"></i></div>
+                        }
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">@item.FullName</h5>
+                        <p class="text-muted small">@item.Email</p>
+                        <p class="small">@(item.Bio ?? "No bio available")</p>
+                        <span class="badge bg-info">@item.Contents.Count Content(s)</span>
+                    </div>
+                    <div class="card-footer d-flex gap-1 justify-content-center">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm"><i class="fas fa-eye me-1"></i>View</a>
+                        @if (User.IsInRole("ContentCreator"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm"><i class="fas fa-edit me-1"></i>Edit</a>
+                        }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm"><i class="fas fa-trash me-1"></i>Delete</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

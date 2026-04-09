@@ -1,0 +1,175 @@
+@using DigitalContentStore.Models
+@{
+    ViewData["Title"] = "Home Page";
+    var featuredContents = ViewBag.FeaturedContents as List<Content> ?? new List<Content>();
+    var activePromotions = ViewBag.ActivePromotions as List<Promotion> ?? new List<Promotion>();
+    var latestContents = ViewBag.LatestContents as List<Content> ?? new List<Content>();
+}
+
+<!-- Hero Carousel -->
+<div id="heroCarousel" class="carousel slide mb-4" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner rounded-3 shadow">
+        <div class="carousel-item active">
+            <div class="d-flex align-items-center justify-content-center text-white" style="height: 400px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="text-center p-5">
+                    <h1 class="display-4 fw-bold"><i class="fas fa-graduation-cap me-3"></i>Learn Without Limits</h1>
+                    <p class="lead">Discover courses, tutorials, podcasts and more from expert content creators</p>
+                    <a asp-controller="Contents" asp-action="Index" class="btn btn-light btn-lg mt-2"><i class="fas fa-search me-2"></i>Browse Content</a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="d-flex align-items-center justify-content-center text-white" style="height: 400px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="text-center p-5">
+                    <h1 class="display-4 fw-bold"><i class="fas fa-chalkboard-teacher me-3"></i>Become a Creator</h1>
+                    <p class="lead">Share your knowledge and reach thousands of eager learners worldwide</p>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg mt-2"><i class="fas fa-user-plus me-2"></i>Register Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="d-flex align-items-center justify-content-center text-white" style="height: 400px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="text-center p-5">
+                    <h1 class="display-4 fw-bold"><i class="fas fa-tags me-3"></i>Special Promotions</h1>
+                    <p class="lead">Check out our limited-time offers and featured courses at discounted prices</p>
+                    <a asp-controller="Promotions" asp-action="Index" class="btn btn-light btn-lg mt-2"><i class="fas fa-fire me-2"></i>View Promotions</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- Active Promotions Section -->
+@if (activePromotions.Any())
+{
+    <section class="mb-5">
+        <h2 class="text-center mb-4"><i class="fas fa-fire text-danger me-2"></i>Active Promotions</h2>
+        <div class="row">
+            @foreach (var promo in activePromotions)
+            {
+                <div class="col-md-6 col-lg-3 mb-3">
+                    <div class="card h-100 shadow-sm border-warning">
+                        @if (!string.IsNullOrEmpty(promo.ImagePath))
+                        {
+                            <img src="@promo.ImagePath" class="card-img-top" style="height:180px;object-fit:cover;" alt="@promo.Title" />
+                        }
+                        else
+                        {
+                            <div class="card-img-top d-flex align-items-center justify-content-center bg-warning bg-opacity-25" style="height:180px;">
+                                <i class="fas fa-percentage fa-3x text-warning"></i>
+                            </div>
+                        }
+                        <div class="card-body">
+                            <h5 class="card-title">@promo.Title</h5>
+                            <p class="card-text small text-muted">@promo.Description</p>
+                            <span class="badge bg-danger">@promo.DiscountPercentage% OFF</span>
+                            <p class="small mt-2 mb-0"><i class="fas fa-clock me-1"></i>Ends: @promo.EndDate.ToString("dd MMM yyyy")</p>
+                        </div>
+                        <div class="card-footer">
+                            <a asp-controller="Promotions" asp-action="Details" asp-route-id="@promo.Id" class="btn btn-warning btn-sm w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<!-- Featured Content Section -->
+@if (featuredContents.Any())
+{
+    <section class="mb-5">
+        <h2 class="text-center mb-4"><i class="fas fa-star text-warning me-2"></i>Featured Content</h2>
+        <div class="row">
+            @foreach (var content in featuredContents)
+            {
+                <div class="col-md-6 col-lg-4 mb-3">
+                    <div class="card h-100 shadow-sm">
+                        @if (!string.IsNullOrEmpty(content.ImagePath))
+                        {
+                            <img src="@content.ImagePath" class="card-img-top" style="height:200px;object-fit:cover;" alt="@content.Title" />
+                        }
+                        else
+                        {
+                            <div class="card-img-top d-flex align-items-center justify-content-center bg-primary bg-opacity-10" style="height:200px;">
+                                <i class="fas fa-book-open fa-3x text-primary"></i>
+                            </div>
+                        }
+                        <div class="card-body">
+                            <h5 class="card-title">@content.Title</h5>
+                            <p class="card-text small text-muted">@content.Description</p>
+                            <span class="badge bg-primary">@content.ContentType</span>
+                            <p class="fw-bold text-success mt-2">R @content.Price.ToString("N2")</p>
+                            @if (content.ContentCreator != null)
+                            {
+                                <p class="small text-muted"><i class="fas fa-user me-1"></i>@content.ContentCreator.FullName</p>
+                            }
+                        </div>
+                        <div class="card-footer">
+                            <a asp-controller="Contents" asp-action="Details" asp-route-id="@content.Id" class="btn btn-primary btn-sm w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<!-- Latest Content Section -->
+@if (latestContents.Any())
+{
+    <section class="mb-5">
+        <h2 class="text-center mb-4"><i class="fas fa-clock me-2"></i>Latest Content</h2>
+        <div class="row">
+            @foreach (var content in latestContents)
+            {
+                <div class="col-md-6 col-lg-3 mb-3">
+                    <div class="card h-100 shadow-sm">
+                        @if (!string.IsNullOrEmpty(content.ImagePath))
+                        {
+                            <img src="@content.ImagePath" class="card-img-top" style="height:160px;object-fit:cover;" alt="@content.Title" />
+                        }
+                        else
+                        {
+                            <div class="card-img-top d-flex align-items-center justify-content-center bg-secondary bg-opacity-10" style="height:160px;">
+                                <i class="fas fa-play-circle fa-3x text-secondary"></i>
+                            </div>
+                        }
+                        <div class="card-body">
+                            <h6 class="card-title">@content.Title</h6>
+                            <span class="badge bg-secondary">@content.ContentType</span>
+                            <p class="fw-bold text-success mt-2 mb-0">R @content.Price.ToString("N2")</p>
+                        </div>
+                        <div class="card-footer">
+                            <a asp-controller="Contents" asp-action="Details" asp-route-id="@content.Id" class="btn btn-outline-primary btn-sm w-100">View</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="text-center">
+            <a asp-controller="Contents" asp-action="Index" class="btn btn-primary"><i class="fas fa-th-list me-2"></i>View All Content</a>
+        </div>
+    </section>
+}
+
+<!-- Call to Action -->
+<section class="text-center py-5 rounded-3 mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="text-white p-4">
+        <h2 class="fw-bold">Ready to Start Learning?</h2>
+        <p class="lead">Join thousands of learners and content creators on our platform</p>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg me-2"><i class="fas fa-user-plus me-2"></i>Register as Learner</a>
+        <a asp-controller="Contents" asp-action="Index" class="btn btn-outline-light btn-lg"><i class="fas fa-search me-2"></i>Browse Content</a>
+    </div>
+</section>

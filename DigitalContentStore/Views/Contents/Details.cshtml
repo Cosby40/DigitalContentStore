@@ -1,0 +1,63 @@
+@model DigitalContentStore.Models.Content
+@{
+    ViewData["Title"] = Model.Title;
+    var hasPurchased = ViewBag.HasPurchased as bool? ?? false;
+}
+<div class="container py-4">
+    <div class="row"><div class="col-md-10 mx-auto">
+        <div class="card shadow-sm">
+            <div class="row g-0">
+                <div class="col-md-5">
+                    @if (!string.IsNullOrEmpty(Model.ImagePath))
+                    {
+                        <img src="@Model.ImagePath" class="img-fluid rounded-start" style="height:100%;object-fit:cover;" alt="@Model.Title" />
+                    }
+                    else
+                    {
+                        <div class="d-flex align-items-center justify-content-center bg-light rounded-start" style="height:400px;"><i class="fas fa-book-open fa-5x text-muted"></i></div>
+                    }
+                </div>
+                <div class="col-md-7">
+                    <div class="card-body p-4">
+                        <h2 class="card-title">@Model.Title</h2>
+                        <span class="badge bg-secondary mb-2">@Model.ContentType</span>
+                        @if (Model.IsFeatured)
+                        {
+                            <span class="badge bg-warning mb-2"><i class="fas fa-star"></i> Featured</span>
+                        }
+                        <p class="card-text mt-2">@Model.Description</p>
+                        <h3 class="text-success">R @Model.Price.ToString("N2")</h3>
+                        @if (Model.ContentCreator != null)
+                        {
+                            <p><i class="fas fa-user me-1"></i>By: <a asp-controller="ContentCreators" asp-action="Details" asp-route-id="@Model.ContentCreator.Id">@Model.ContentCreator.FullName</a></p>
+                        }
+                        <p class="text-muted small"><i class="fas fa-calendar me-1"></i>Added: @Model.DateCreated.ToString("dd MMM yyyy")</p>
+                        <hr />
+                        @if (User.IsInRole("Learner"))
+                        {
+                            if (hasPurchased)
+                            {
+                                <div class="alert alert-success"><i class="fas fa-check-circle me-2"></i>You have purchased this content!</div>
+                            }
+                            else
+                            {
+                                <form asp-action="Purchase" method="post">
+                                    <input type="hidden" name="contentId" value="@Model.Id" />
+                                    <button type="submit" class="btn btn-success btn-lg"><i class="fas fa-shopping-cart me-2"></i>Purchase Now (Simulation)</button>
+                                </form>
+                            }
+                        }
+                        @if (User.IsInRole("ContentCreator"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-1"><i class="fas fa-edit me-1"></i>Edit</a>
+                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger"><i class="fas fa-trash me-1"></i>Delete</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-3">
+            <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-2"></i>Back to Store</a>
+        </div>
+    </div></div>
+</div>
